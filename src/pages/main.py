@@ -30,9 +30,9 @@ def project_list(first_open=True):
     return ''.join(out)
 
 
-def visual_cards():
-    return '<div class="cards">' + ''.join(f'''<a class="card" href="/visual-work/{slug}">
-<img src="/assets/img/{img}" alt="{name}" loading="lazy" width="409" height="308">
+def visual_cards(cls=''):
+    return f'<div class="cards{cls}">' + ''.join(f'''<a class="card" href="/visual-work/{slug}">
+<img src="/assets/img/{img}" alt="{name}" loading="lazy" width="409" height="308"{' class="fit"' if slug == 'noon' else ''}>
 <div class="meta"><h3>{name}</h3><p>{text}</p></div></a>''' for slug, name, text, img in VISUAL) + '</div>'
 
 
@@ -60,8 +60,8 @@ def build():
 </div>
 </div></section>'''
     body = hero + f'''
-<section class="section" id="work" style="padding-top:24px"><div class="wrap"><h2 class="h-section">Case studies</h2>{project_list()}</div></section>
-<section class="section" style="padding-top:24px"><div class="wrap"><h2 class="h-section">Visual work</h2><p class="lead">Campaigns, branding and my own illustration. It’s where my visual craft comes from.</p>{visual_cards()}</div></section>
+<section class="section work-sec" id="work"><div class="wrap"><h2 class="h-section">Case studies</h2>{project_list()}</div></section>
+<section class="section vw-sec"><div class="wrap"><h2 class="h-section">Visual work</h2><p class="lead">Campaigns, branding and my own illustration. It’s where my visual craft comes from.</p>{visual_cards()}</div></section>
 <section class="section tint"><div class="wrap">{about_block()}</div></section>
 {contact_section()}'''
     page(None, 'Abdallah Abbas, product designer in Berlin. I turn rules, edge cases and messy flows into products that feel simple.', 'Home', body, 'index.html')
@@ -71,10 +71,10 @@ def build():
          'case-studies/index.html')
 
     page('Visual work', 'Campaigns, branding and illustration by Abdallah Abbas.', 'Visual work',
-         f'<section class="page-title"><div class="wrap"><h1>Visual work</h1><p>Campaigns, branding and my own illustration.</p></div></section><section class="section" style="padding-top:32px"><div class="wrap">{visual_cards()}</div></section>',
+         f'<section class="page-title vw-list-title"><div class="wrap"><h1>Visual work</h1><p>Campaigns, branding and my own illustration.</p></div></section><section class="section vw-list"><div class="wrap">{visual_cards(" stack")}</div></section>',
          'visual-work/index.html')
 
     page('About', 'About Abdallah Abbas, product designer in Berlin.', 'About',
-         f'<section class="section"><div class="wrap">{about_block("h1")}</div></section>', 'about/index.html')
+         f'<section class="section tint about-page"><div class="wrap">{about_block("h1")}</div></section>', 'about/index.html')
 
     page('Contact', 'Get in touch with Abdallah Abbas.', 'Contact', contact_section('h1'), 'contact/index.html')

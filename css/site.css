@@ -46,7 +46,7 @@ p{margin:0;text-wrap:pretty}
 .btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--purple-600);outline-offset:3px}
 
 /* Hero */
-.hero{padding:96px 0 112px}
+.hero{padding:96px 0 72px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 420px;align-items:center;gap:40px}
 .hero h1{font-size:56px;line-height:64px}
 .hero h1 em{font-style:normal;color:var(--purple)}
@@ -65,7 +65,7 @@ p{margin:0;text-wrap:pretty}
 
 /* Section headings */
 .h-section{font-size:44px;line-height:52px;margin-bottom:32px}
-.lead{font-size:18px;color:var(--grey);margin:-16px 0 32px;max-width:720px}
+.lead{font-size:18px;line-height:29px;color:var(--ink);margin:-4px 0 28px;max-width:720px}
 
 /* Project list */
 .projects{border-bottom:1px solid var(--line)}
@@ -91,12 +91,14 @@ p{margin:0;text-wrap:pretty}
 .card img{width:100%;aspect-ratio:409/308;object-fit:cover;background:var(--slot)}
 .card .meta{padding:16px 20px 20px}
 .card h3{font-size:18px;line-height:26px}
-.card p{font-size:14px;line-height:1.55;color:var(--grey);margin-top:4px}
+.card p{font-size:14px;line-height:22px;color:var(--ink);margin-top:4px}
+.card img.fit{object-fit:contain;background:#fbe819;padding:0 0 0 0}
 
 /* About */
-.about-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:64px;align-items:start}
+.about-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:64px;align-items:center}
 .about-grid img{width:100%;aspect-ratio:280/340;object-fit:cover;border-radius:12px}
-.about-text p{margin-bottom:20px;max-width:720px}
+.about-text p{margin-bottom:16px;max-width:720px;line-height:29px}
+.about-text .h-section{margin-bottom:16px}
 .about-text .btn{margin-top:8px}
 
 /* Contact */
@@ -116,6 +118,14 @@ p{margin:0;text-wrap:pretty}
 .form .btn{justify-self:start;margin-top:4px}
 .form-status{font-size:14px}
 .form-status:empty{display:none}
+
+/* Page spacing from Figma */
+.section.work-sec{padding-top:0}
+.vw-sec .h-section{margin-bottom:28px}
+.section.about-page{padding:120px 0 96px}
+.page-title.vw-list-title{padding:96px 0 40px}
+.page-title.vw-list-title p{font-size:20px;line-height:30px;margin-top:24px}
+.section.vw-list{padding-top:0}
 
 /* Footer */
 .site-footer{background:var(--tint);padding:56px 0}
@@ -464,12 +474,30 @@ figcaption{font-size:14px;line-height:22px;color:var(--grey);margin-top:10px}
   .menu-open .nav{opacity:1;visibility:visible;transform:none}
   .logo{width:44px;height:43px}
   .section{padding:64px 0}
-  .hero{padding:32px 0 64px}
+  .hero{padding:40px 0}
+  .hero .wrap{gap:16px}
+  .hero .actions{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .hero .actions .btn{padding:0 10px}
+  .section.work-sec{padding-bottom:48px}
+  .section.vw-sec{padding:48px 0}
+  .vw-sec .h-section{margin-bottom:20px}
+  .lead{font-size:16px;line-height:25px;margin:0 0 20px}
+  .project .body .btn{width:100%}
+  .about-text .btn{width:100%}
+  .section.about-page{padding:56px 0 48px}
+  .page-title.vw-list-title{padding:40px 0 24px}
+  .page-title.vw-list-title p{font-size:18px;line-height:27px;margin-top:16px}
+  .cards.stack{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow:visible;margin:0;padding:0;gap:20px}
+  .cards.stack .card img{aspect-ratio:315/220}
+  .contact-intro>div:last-child{display:flex;flex-direction:column}
+  .contact-intro>div:last-child .note{order:-1;margin-top:0}
+  .contact-intro>div:last-child .find{margin-top:16px}
   .hero .wrap{grid-template-columns:1fr}
-  .abzu{order:-1;justify-self:start;width:150px;height:200px;margin-left:-10px}
-  .abzu .face{height:170px}
-  .abzu .hair{top:30px;height:44px}
-  .bubble{right:auto;left:78%;top:20px;max-width:170px;font-size:14px}
+  .abzu{order:-1;justify-self:start;width:96px;height:104px;margin-left:0}
+  .abzu .face{height:96px;left:0;right:auto;margin:0;transform:none}
+  .abzu .face.flip{transform:scaleX(-1)}
+  .abzu .hair{left:4px;right:auto;width:68px;top:8px;height:33px}
+  .bubble{right:auto;left:104px;top:0;max-width:200px;font-size:14px}
   .hero h1{font-size:36px;line-height:42px}
   .hero p{font-size:18px;line-height:27px}
   .h-section{font-size:30px;line-height:36px;margin-bottom:24px}
