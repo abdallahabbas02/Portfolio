@@ -74,6 +74,15 @@
       if (href) { var a = document.createElement('a'); a.href = href; a.textContent = text + ' →'; bubble.appendChild(a); ms = ms || 6500; }
       else bubble.textContent = text.replace(/ (\S+)$/, '\u00a0$1');
       bubble.classList.toggle('has-link', !!href);
+      // Shrink the bubble to its text (balanced lines leave empty space otherwise)
+      bubble.style.width = '';
+      var rg = document.createRange(); rg.selectNodeContents(bubble);
+      var rs = rg.getClientRects(), w = 0;
+      for (var i = 0; i < rs.length; i++) w = Math.max(w, rs[i].width);
+      if (rs.length > 1 && w) {
+        var cs = getComputedStyle(bubble);
+        bubble.style.width = Math.ceil(w + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) * 2 + 1) + 'px';
+      }
       clearTimeout(timer);
       timer = setTimeout(function () { talking = false; bubble.classList.remove('show'); setLook(look, true); }, ms || 4200);
     }
