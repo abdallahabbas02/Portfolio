@@ -58,7 +58,7 @@ p{margin:0;text-wrap:pretty}
 .abzu .face{position:absolute;inset:auto 0 0 0;margin:auto;height:260px;width:auto;left:50%;transform:translateX(-50%);pointer-events:none}
 .abzu .face.flip{transform:translateX(-50%) scaleX(-1)}
 .abzu .hair{position:absolute;left:18%;right:18%;top:40px;height:70px;z-index:2}
-.bubble{position:absolute;right:62%;top:0;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;font:500 15px/1.3 var(--jost);width:max-content;max-width:240px;box-shadow:3px 3px 0 var(--ink);opacity:0;transform:translateY(6px) rotate(-2deg);transition:opacity .18s,transform .18s;pointer-events:none;z-index:3}
+.bubble{position:absolute;right:62%;top:0;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;font:500 15px/1.3 var(--jost);width:max-content;max-width:min(460px,calc(100vw - 48px));text-wrap:balance;box-shadow:3px 3px 0 var(--ink);opacity:0;transform:translateY(6px) rotate(-2deg);transition:opacity .18s,transform .18s;pointer-events:none;z-index:3}
 .bubble.show{opacity:1;transform:translateY(0) rotate(-2deg)}
 .bubble.show.has-link{pointer-events:auto}
 .bubble a{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
@@ -509,7 +509,7 @@ figcaption{font-size:14px;line-height:22px;color:var(--grey);margin-top:10px}
   .abzu .face{height:96px;left:0;right:auto;margin:0;transform:none}
   .abzu .face.flip{transform:scaleX(-1)}
   .abzu .hair{left:4px;right:auto;width:68px;top:8px;height:33px}
-  .bubble{right:auto;left:104px;top:0;max-width:200px;font-size:14px}
+  .bubble{right:auto;left:82px;top:-4px;max-width:calc(100vw - 82px - var(--pad) - 10px);font-size:14px;white-space:normal}
   .hero h1{font-size:36px;line-height:42px}
   .hero p{font-size:18px;line-height:27px}
   .h-section{font-size:30px;line-height:36px;margin-bottom:24px}
@@ -548,3 +548,6 @@ figcaption{font-size:14px;line-height:22px;color:var(--grey);margin-top:10px}
 .logo svg{transform-origin:50% 50%}
 @media (hover:hover){.logo:hover svg{animation:logo-rock .7s ease-in-out}}
 .logo.rock svg{animation:logo-rock .7s ease-in-out}
+
+@media (min-width:901px){.bubble{white-space:nowrap;max-width:none}}
+@media (max-width:340px){.bubble{font-size:13px;padding:8px 11px}}
