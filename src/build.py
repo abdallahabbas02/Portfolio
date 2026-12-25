@@ -123,7 +123,8 @@ def contact_section(heading_tag='h2'):
 <div><div class="find">Or find me on <a class="social" href="{LINKS['linkedin']}" aria-label="LinkedIn">in</a></div>
 <p class="note">Messages go straight to my inbox. I reply within 2 working days.</p></div>
 </div>
-<form class="form" data-endpoint="" novalidate>
+<form class="form" data-endpoint="https://formspree.io/f/xgayrarl" novalidate>
+<input type="hidden" name="_subject" value="New message from your portfolio">
 <div class="row"><label>First name<input name="first_name" id="first_name" autocomplete="given-name" placeholder="Your first name"></label>
 <label>Last name<input name="last_name" id="last_name" autocomplete="family-name" placeholder="Your last name"></label></div>
 <label>Email<input type="email" name="email" id="email" autocomplete="email" placeholder="you@company.com" required></label>

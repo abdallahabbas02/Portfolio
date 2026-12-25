@@ -150,6 +150,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var status = f.querySelector('.form-status');
+      if (!f.checkValidity()) { f.reportValidity(); return; }
       var url = f.getAttribute('data-endpoint');
       if (!url) { status.textContent = 'The form is not connected yet. Please email abdallahabbas02@gmail.com for now.'; return; }
       status.textContent = 'Sending…';
