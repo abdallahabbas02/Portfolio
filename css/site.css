@@ -295,8 +295,12 @@ figcaption{font-size:14px;line-height:22px;color:var(--grey);margin-top:10px}
 }
 @media (max-width:900px){
   .cs-hero{padding:40px 0}
-  .cs-hero .wrap{grid-template-columns:1fr;gap:24px}
-  .cs-hero .intro{gap:20px}
+  .cs-hero .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
+  .cs-hero .intro{display:contents}
+  .cs-hero h1{order:0}
+  .cs-hero .subtitle{order:1}
+  .cs-hero .hero-img{order:2;justify-self:stretch;margin:4px 0}
+  .cs-hero .intro>*:not(h1):not(.subtitle){order:3}
   .cs-hero h1{font-size:28px;line-height:34px}
   .cs-hero .subtitle{font-size:17px;line-height:24px}
   .cs-hero .summary{font-size:18px;line-height:27px}
