@@ -106,6 +106,7 @@ def no_orphans(doc):
     head, sep, body = doc.partition('<body>')
     body = re.sub(r'>([^<>]{12,})(</(?:p|h1|h2|h3|li|dd|figcaption|span|b|div|em)>)',
                   lambda m: '>' + glue(m.group(1)) + m.group(2), body)
+    body = re.sub(r'(\d)–(\d)', '\\1–\u2060\\2', body)  # never break inside ranges like 20–30%
     return head + sep + body
 
 
