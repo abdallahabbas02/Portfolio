@@ -253,7 +253,7 @@ figcaption{font-size:14px;line-height:22px;color:var(--grey);margin-top:10px}
 .decisions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px;align-items:stretch}
 .decision{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .decision img{width:100%;aspect-ratio:409/510;object-fit:cover}
-.decision .txt{padding:16px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.decision .txt{padding:22px 20px 20px;display:flex;flex-direction:column;gap:6px}
 .decision h3{font-size:18px;line-height:26px;letter-spacing:-.01em}
 .decision .tag{color:var(--purple);font:500 15px/21px var(--inter)}
 .decision .gt{font-size:14px;line-height:22px}
@@ -312,11 +312,11 @@ figcaption{font-size:14px;line-height:22px;color:var(--grey);margin-top:10px}
   .decisions.rows .decision{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0}
   .decisions.rows .txt,.decisions.rows .gt{display:contents}
   .decisions.rows .txt>*,.decisions.rows .gt>*{padding:0 20px}
-  .decisions.rows h3{padding-top:16px}
-  .decisions.rows .tag{padding-top:6px}
-  .decisions.rows .gt>.k:first-child{padding-top:6px}
-  .decisions.rows .k.fix{margin-top:0;padding-top:14px}
-  .decisions.rows .gt>.v:last-child{padding-bottom:20px}
+  .decisions.rows .txt>h3{padding-top:20px}
+  .decisions.rows .txt>.tag{padding-top:6px}
+  .decisions.rows .gt>.k:first-child{padding-top:8px}
+  .decisions.rows .gt>.k.fix{margin-top:0;padding-top:14px}
+  .decisions.rows .gt>.v:last-child{padding-bottom:22px}
 }
 
 @media (max-width:1200px){
