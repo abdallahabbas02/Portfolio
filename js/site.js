@@ -94,6 +94,18 @@
     hair.addEventListener('click', function (e) { e.stopPropagation(); say('01', 'Hey! I just did my hair.', 2400); });
     bubble.addEventListener('click', function (e) { e.stopPropagation(); });
     abzu.addEventListener('click', function () { idx = (idx + 1) % lines.length; say(lines[idx][0], lines[idx][1], 0, lines[idx][2]); });
+    // One gentle hint per visit so people know Abzu can be pressed
+    var hintKey = 'abzuHint', pressed = false;
+    abzu.addEventListener('click', function () { pressed = true; }, true);
+    var seen = false; try { seen = sessionStorage.getItem(hintKey) === '1'; } catch (e) {}
+    if (!seen) {
+      setTimeout(function () {
+        if (pressed || talking) return;
+        var touch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+        say('03', touch ? 'Psst, tap me.' : 'Psst, click me.', 3600);
+        try { sessionStorage.setItem(hintKey, '1'); } catch (e) {}
+      }, 3200);
+    }
     abzu.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abzu.click(); } });
   }
 
