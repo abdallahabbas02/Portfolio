@@ -114,7 +114,8 @@ p{margin:0;text-wrap:pretty}
 .form input,.form textarea{width:100%;border:0;border-radius:12px;padding:14px 16px;font:400 16px var(--inter);color:var(--ink);background:#fff}
 .form textarea{min-height:150px;resize:vertical}
 .form .btn{justify-self:start;margin-top:4px}
-.form-status{font-size:14px;min-height:20px}
+.form-status{font-size:14px}
+.form-status:empty{display:none}
 
 /* Footer */
 .site-footer{background:var(--tint);padding:56px 0}
