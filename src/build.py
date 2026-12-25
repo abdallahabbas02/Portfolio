@@ -1,7 +1,7 @@
 """Builds the static pages of abdallahabbas.work.
 Run: python3 src/build.py   (writes .html files into the project root)
 Edit page content in src/pages/*.py; shared layout lives here."""
-import json, pathlib, html, importlib.util
+import json, pathlib, html, importlib.util, re, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOGO = (ROOT / 'src/logo.svg').read_text().strip()
@@ -64,10 +64,28 @@ def page(title, desc, active, body, path, extra_head=''):
 </body>
 </html>
 '''
+    doc = bust(doc)
     out = ROOT / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc)
     print('wrote', path)
+
+
+def ver(rel):
+    f = ROOT / rel.lstrip('/')
+    return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.is_file() else None
+
+
+def bust(doc):
+    """Add ?v=<content hash> to local asset links so browsers fetch changed files at once."""
+    def rep(m):
+        url = m.group(2)
+        v = ver(url)
+        return f'{m.group(1)}{url}?v={v}' if v else m.group(0)
+    doc = re.sub(r'((?:src|href|poster)=")(/(?:assets|css|js)/[^"?#]+)', rep, doc)
+    # image names inside demo JSON
+    doc = re.sub(r'("img": ")([^"?]+\.webp)', lambda m: f'{m.group(1)}{m.group(2)}?v={ver("/assets/img/demo/" + m.group(2))}', doc)
+    return doc
 
 
 # Shared blocks -------------------------------------------------------------
