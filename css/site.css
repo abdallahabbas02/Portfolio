@@ -11,6 +11,7 @@ body{margin:0;background:var(--white);color:var(--ink);font:400 18px/1.6 var(--i
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3{font-family:var(--jost);font-weight:500;margin:0;line-height:1.15;text-wrap:balance}
+.subtitle,.quote,.bubble,.cap,figcaption,.note,.desc,.card p,.decision h3,.steps span{text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 .wrap{max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
 .section{padding:96px 0}

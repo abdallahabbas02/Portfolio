@@ -50,7 +50,7 @@ def about_block(tag='h2'):
 
 def build():
     hero = '''<section class="hero"><div class="wrap">
-<div><h1>I do the thinking,<br>so your users <em>don’t have to.</em></h1>
+<div><h1>I do the thinking,<br>so your users <em>don’t&nbsp;have&nbsp;to.</em></h1>
 <p>Hello, I’m Abdallah, a product designer in Berlin who started out as an artist. I turn rules, edge cases and messy flows into products that feel simple.</p>
 <div class="actions"><a class="btn btn-primary" href="#work">See my work</a><a class="btn btn-secondary" href="#contact">Get in touch</a></div></div>
 <div class="abzu" role="button" tabindex="0" aria-label="Abzu, a character drawn by Abdallah. Click to hear what he says." data-src="/assets/img/">

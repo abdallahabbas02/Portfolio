@@ -65,6 +65,7 @@ def page(title, desc, active, body, path, extra_head=''):
 </html>
 '''
     doc = bust(doc)
+    doc = no_orphans(doc)
     out = ROOT / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc)
@@ -86,6 +87,26 @@ def bust(doc):
     # image names inside demo JSON
     doc = re.sub(r'("img": ")([^"?]+\.webp)', lambda m: f'{m.group(1)}{m.group(2)}?v={ver("/assets/img/demo/" + m.group(2))}', doc)
     return doc
+
+
+NB = '\u00a0'
+
+
+def glue(text):
+    """Keep the last words together so no line ends with a word on its own (or two short ones)."""
+    words = text.rstrip().split(' ')
+    tail = text[len(text.rstrip()):]
+    if len(words) < 4:
+        return text
+    n = 3 if len(' '.join(words[-3:])) <= 32 else 2
+    return ' '.join(words[:-n]) + ' ' + NB.join(words[-n:]) + tail
+
+
+def no_orphans(doc):
+    head, sep, body = doc.partition('<body>')
+    body = re.sub(r'>([^<>]{12,})(</(?:p|h1|h2|h3|li|dd|figcaption|span|b|div|em)>)',
+                  lambda m: '>' + glue(m.group(1)) + m.group(2), body)
+    return head + sep + body
 
 
 # Shared blocks -------------------------------------------------------------

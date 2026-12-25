@@ -72,7 +72,7 @@
       talking = true; setFace(code); bubble.classList.add('show');
       bubble.textContent = '';
       if (href) { var a = document.createElement('a'); a.href = href; a.textContent = text + ' →'; bubble.appendChild(a); ms = ms || 6500; }
-      else bubble.textContent = text;
+      else bubble.textContent = text.replace(/ (\S+)$/, '\u00a0$1');
       bubble.classList.toggle('has-link', !!href);
       clearTimeout(timer);
       timer = setTimeout(function () { talking = false; bubble.classList.remove('show'); setLook(look, true); }, ms || 4200);
@@ -112,7 +112,7 @@
     Object.keys(states).forEach(function (k) { var i = new Image(); i.src = '/assets/img/demo/' + states[k].img; });
     function render() {
       var s = states[sw ? tab + '|' + on : String(tab)];
-      img.src = '/assets/img/demo/' + s.img; exp.textContent = s.explain;
+      img.src = '/assets/img/demo/' + s.img; exp.textContent = s.explain.replace(/ (\S+)$/, '\u00a0$1');
       if (count) count.textContent = s.count || '';
       chips.innerHTML = '';
       (s.chips || []).forEach(function (c, i) {
