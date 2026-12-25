@@ -38,7 +38,7 @@ def visual_cards(cls=''):
 
 ABOUT = '''<p>Most products are designed for the moment everything works. I design for the moment it doesn’t: the payment that fails halfway, the rule that blocks an investment, the user who’s one tap away from giving up.</p>
 <p>I’m Abdallah, a product designer in Berlin with 2+ years of experience. Most recently at Hopn, I designed the investor side of an investment app end to end and worked on AI products. Before that, I worked with clients at Peer Studios, and in e-commerce at Noon, designing ads on Noon’s website for brands like Samsung, Adidas and P&amp;G, plus Noon’s own campaigns.</p>
-<p>Along the way, I turned paper recipes into an app for a café team, explored how rewards could help people eat less meat for my master’s thesis, and started KiezKeys after my own flat hunt in Berlin got out of hand.</p>'''
+<p>Along the way, I turned paper recipes into an app for a café team, explored how rewards can nudge people toward more sustainable everyday habits for my master’s thesis, and started KiezKeys after my own flat hunt in Berlin got out of hand.</p>'''
 
 
 def about_block(tag='h2'):
