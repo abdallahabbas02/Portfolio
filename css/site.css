@@ -315,6 +315,7 @@ figcaption{font-size:14px;color:var(--grey);margin-top:12px}
   .bar b{font-size:28px}
   .demo{grid-template-columns:1fr;gap:28px}
   .screen-box{padding:20px}
+  .tabs button{font-size:13px;padding:0 4px}
   .screen-box img{max-height:460px}
   .details summary{font-size:17px}
   .next{padding:20px}

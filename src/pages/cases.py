@@ -77,7 +77,7 @@ def demo(key, title, text, tabs, states, toggle=False):
     import json
     return f'''<section class="section"><div class="wrap"><h2 class="h2">{title}</h2><p class="muted" style="max-width:760px">{text}</p>
 <div class="demo" data-demo='{json.dumps(states)}'>
-<div><div class="tabs" role="tablist">{tabbtns}</div>{tog}
+<div><div class="tabs" role="tablist" style="grid-template-columns:repeat({len(tabs)},minmax(0,1fr))">{tabbtns}</div>{tog}
 <p class="demo-count small muted" style="margin-top:18px"></p><p class="explain"></p><div class="flow"></div></div>
 <div><img class="demo-img" src="/assets/img/demo/{key}" alt="" width="680" height="560"></div>
 </div></div></section>'''
