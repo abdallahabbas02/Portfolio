@@ -103,7 +103,7 @@ p{margin:0;text-wrap:pretty}
 .contact{background:var(--purple);color:#fff;padding:96px 0}
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:80px}
 .contact-intro{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.contact h2{font-size:96px;line-height:1}
+.contact h1,.contact h2{font-size:96px;line-height:1}
 .contact .intro-text{font-size:18px;margin-top:32px;max-width:560px;opacity:.92}
 .find{display:flex;align-items:center;gap:12px;font:600 14px var(--inter)}
 .social{display:inline-flex;width:40px;height:40px;border-radius:10px;background:#fff;color:var(--purple);align-items:center;justify-content:center;font:700 17px var(--inter);text-decoration:none}
@@ -453,7 +453,7 @@ figcaption{font-size:14px;line-height:22px;color:var(--grey);margin-top:10px}
   :root{--pad:48px}
   .project .body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
   .contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
-  .contact h2{font-size:72px}
+  .contact h1,.contact h2{font-size:72px}
 }
 @media (max-width:900px){
   :root{--pad:39px;--head:72px}
@@ -488,7 +488,7 @@ figcaption{font-size:14px;line-height:22px;color:var(--grey);margin-top:10px}
   .contact-intro{display:contents}
   .contact-intro>div:last-child{order:2}
   .contact .form{order:1}
-  .contact h2{font-size:36px}
+  .contact h1,.contact h2{font-size:36px;line-height:42px}
   .contact .intro-text{margin-top:16px;font-size:16px}
   .form .row{grid-template-columns:1fr}
   .form .btn{justify-self:stretch}
