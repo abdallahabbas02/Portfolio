@@ -289,6 +289,19 @@ figcaption{font-size:14px;line-height:22px;color:var(--grey);margin-top:10px}
 .site-footer .socials a{width:44px;height:44px}
 .site-footer a[href^=mailto]{color:var(--purple)}
 
+/* Gap / fix cards: line up each part across the row (laptop) */
+@media (min-width:901px){
+  .decisions.rows{grid-template-rows:auto;row-gap:0}
+  .decisions.rows .decision{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0}
+  .decisions.rows .txt,.decisions.rows .gt{display:contents}
+  .decisions.rows .txt>*,.decisions.rows .gt>*{padding:0 20px}
+  .decisions.rows h3{padding-top:16px}
+  .decisions.rows .tag{padding-top:6px}
+  .decisions.rows .gt>.k:first-child{padding-top:6px}
+  .decisions.rows .k.fix{margin-top:0;padding-top:22px}
+  .decisions.rows .gt>.v:last-child{padding-bottom:20px}
+}
+
 @media (max-width:1200px){
   .cs-hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .demo{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px}

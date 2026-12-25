@@ -113,7 +113,8 @@ def decisions(title, cards, prefix):
         lab = f'<p class="tag">{label}</p>' if label else ''
         out.append(f'''<article class="decision"><img src="/assets/img/{prefix}-decision-{i}.webp" alt="{t}, screen" loading="lazy" width="409" height="510">
 <div class="txt"><h3>{t}</h3>{lab}<div class="gt">{txt}</div></div></article>''')
-    return sec(f'<h2 class="h2">{title}</h2><div class="decisions">{"".join(out)}</div>')
+    rows = ' rows' if all('The gap' in c[2] for c in cards) else ''
+    return sec(f'<h2 class="h2">{title}</h2><div class="decisions{rows}">{"".join(out)}</div>')
 
 
 def design_system(text, colors, fonts):
