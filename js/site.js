@@ -102,17 +102,17 @@
   document.querySelectorAll('.demo').forEach(function (d) {
     var states = JSON.parse(d.getAttribute('data-demo'));
     var tabs = d.querySelectorAll('[role=tab]'), sw = d.querySelector('.switch');
-    var img = d.querySelector('.demo-img'), exp = d.querySelector('.explain'), flow = d.querySelector('.flow'), count = d.querySelector('.demo-count');
-    var tab = 0, on = 0;
+    var img = d.querySelector('.demo-img'), exp = d.querySelector('.explain'), chips = d.querySelector('.chips'), count = d.querySelector('.demo-count');
+    var tab = 0, on = +d.getAttribute('data-on');
     Object.keys(states).forEach(function (k) { var i = new Image(); i.src = '/assets/img/demo/' + states[k].img; });
     function render() {
       var s = states[sw ? tab + '|' + on : String(tab)];
       img.src = '/assets/img/demo/' + s.img; exp.textContent = s.explain;
-      count.textContent = s.count || ''; count.hidden = !s.count;
-      flow.innerHTML = '';
+      if (count) count.textContent = s.count || '';
+      chips.innerHTML = '';
       (s.chips || []).forEach(function (c, i) {
-        if (i) { var a = document.createElement('span'); a.className = 'arr'; a.textContent = '→'; flow.appendChild(a); }
-        var e = document.createElement('span'); e.className = 'chip' + (c[0] === '*' ? ' added' : ''); e.textContent = c.replace('*', ''); flow.appendChild(e);
+        if (i && !s.plain) { var a = document.createElement('span'); a.className = 'arr'; a.textContent = '→'; chips.appendChild(a); }
+        var e = document.createElement('span'); e.className = 'chip' + (c[0] === '*' ? ' added' : ''); e.textContent = c.replace('*', ''); chips.appendChild(e);
       });
       tabs.forEach(function (t, i) { t.setAttribute('aria-selected', i === tab ? 'true' : 'false'); });
       if (sw) sw.setAttribute('aria-checked', on ? 'true' : 'false');
@@ -120,6 +120,16 @@
     tabs.forEach(function (t, i) { t.addEventListener('click', function () { tab = i; render(); }); });
     if (sw) sw.addEventListener('click', function () { on = on ? 0 : 1; render(); });
     render();
+  });
+
+  // "Project details" / "Read more" toggles (phone only)
+  document.querySelectorAll('.collapsible .more-btn').forEach(function (b) {
+    var box = b.closest('.collapsible'), label = b.firstChild.textContent;
+    b.addEventListener('click', function () {
+      var open = box.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (label === 'Read more') b.firstChild.textContent = open ? 'Read less' : 'Read more';
+    });
   });
 
   // Contact form (Formspree id set in data-endpoint once connected)

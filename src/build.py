@@ -30,12 +30,12 @@ def footer():
 <div><h3>Location</h3><p class="small">Berlin, Germany</p></div>
 <div><a class="logo" href="/" aria-label="Home">{LOGO}</a>
 <div class="socials"><a class="social" href="{LINKS['behance']}" aria-label="Behance">Bē</a><a class="social" href="{LINKS['linkedin']}" aria-label="LinkedIn">in</a></div>
-<small>© 2026 Abdallah Abbas</small></div>
+<small class="copy">© 2026 Abdallah Abbas</small></div>
 <div><h3>Contact</h3><p class="small"><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 </div></footer>'''
 
 
-def page(title, desc, active, body, path):
+def page(title, desc, active, body, path, extra_head=''):
     full_title = 'Abdallah Abbas · Product Designer' if title is None else f'{title} · Abdallah Abbas'
     doc = f'''<!DOCTYPE html>
 <html lang="en">
@@ -51,7 +51,7 @@ def page(title, desc, active, body, path):
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css">{extra_head}
 </head>
 <body>
 {header(active)}
@@ -93,7 +93,7 @@ def contact_section(heading_tag='h2'):
 
 
 def next_card(label, name, href):
-    return f'''<section class="section" style="padding-top:24px"><div class="wrap">
+    return f'''<section class="next-sec"><div class="wrap">
 <a class="next" href="{href}"><div><div class="lbl">Up next</div><div class="nm">{name}</div></div><span class="btn btn-primary">{label} →</span></a>
 </div></section>'''
 
@@ -101,7 +101,7 @@ def next_card(label, name, href):
 def details(rows):
     out = ['<div class="details">']
     for title, body in rows:
-        out.append(f'<details><summary>{title}</summary><div class="content">{body}</div></details>')
+        out.append(f'<details><summary><span>{title}</span><i class="plus" aria-hidden="true"></i></summary><div class="content">{body}</div></details>')
     out.append('</div>')
     return ''.join(out)
 
