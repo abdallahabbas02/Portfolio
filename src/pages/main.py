@@ -12,9 +12,9 @@ PROJECTS = [
 ]
 
 VISUAL = [
-    ('noon', 'Noon', 'E-commerce campaigns and advertisements', 'visual/noon-1.webp'),
-    ('shababco', 'Shababco & WE', 'Social media and event designs for Shababco Volume 6, sponsored by WE, at Walk of Cairo.', 'visual/shababco-1.webp'),
-    ('el-waksa', 'El Waksa', 'An animated story series of my own creation.', 'visual/waksa-1.webp'),
+    ('noon', 'Noon', 'E-commerce campaigns and advertisements', 'cards/noon.webp'),
+    ('shababco', 'Shababco & WE', 'Social media and event designs for Shababco Volume 6, sponsored by WE, at Walk of Cairo.', 'cards/shababco.webp'),
+    ('el-waksa', 'El Waksa', 'An animated story series of my own creation.', 'cards/waksa.webp'),
 ]
 
 
@@ -23,7 +23,7 @@ def project_list(first_open=True):
     for i, (slug, name, desc, img, text) in enumerate(PROJECTS):
         out.append(f'''<details class="project"{" open" if (i == 0 and first_open) else ""}>
 <summary><div><h3>{name}</h3><p class="desc">{desc}</p></div><span class="icon" aria-hidden="true"></span></summary>
-<div class="body"><img src="/assets/img/{img}.webp" alt="{name} app screens on two phones" loading="lazy" width="560" height="350">
+<div class="body"><img src="/assets/img/{img}.webp" alt="{'KiezKeys dashboard in a browser window' if slug == 'kiezkeys' else name + ' app screens on two phones'}" loading="lazy" width="560" height="350">
 <div><p>{text}</p><a class="btn btn-primary" href="/case-studies/{slug}">Read the case study</a></div></div>
 </details>''')
     out.append('</div>')
@@ -78,3 +78,14 @@ def build():
          f'<section class="section tint about-page"><div class="wrap">{about_block("h1")}</div></section>', 'about/index.html')
 
     page('Contact', 'Get in touch with Abdallah Abbas.', 'Contact', contact_section('h1'), 'contact/index.html')
+    build_404()
+
+
+def build_404():
+    body = '''<section class="nf"><div class="wrap">
+<img src="/assets/img/abzu-02.webp" alt="" width="212" height="270">
+<h1>This page doesn’t exist.</h1>
+<p>The link may be old or mistyped. Abzu looked everywhere.</p>
+<div class="actions"><a class="btn btn-primary" href="/">Go to the home page</a><a class="btn btn-secondary" href="/case-studies">See case studies</a></div>
+</div></section>'''
+    page('Page not found', 'This page doesn’t exist.', '', body, '404.html')

@@ -114,7 +114,7 @@
     Object.keys(states).forEach(function (k) { var i = new Image(); i.src = '/assets/img/demo/' + states[k].img; });
     function render() {
       var s = states[sw ? tab + '|' + on : String(tab)];
-      img.src = '/assets/img/demo/' + s.img; exp.textContent = s.explain.replace(/ (\S+)$/, '\u00a0$1');
+      img.src = '/assets/img/demo/' + s.img; img.alt = 'Screen: ' + s.explain; exp.textContent = s.explain.replace(/ (\S+)$/, '\u00a0$1');
       if (count) count.textContent = s.count || '';
       chips.innerHTML = '';
       (s.chips || []).forEach(function (c, i) {
