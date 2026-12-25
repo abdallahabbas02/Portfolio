@@ -29,7 +29,7 @@ def footer():
     return f'''<footer class="site-footer"><div class="wrap">
 <div><h3>Location</h3><p class="small">Berlin, Germany</p></div>
 <div><a class="logo" href="/" aria-label="Home">{LOGO}</a>
-<div class="socials"><a class="social" href="{LINKS['behance']}" aria-label="Behance">Bē</a><a class="social" href="{LINKS['linkedin']}" aria-label="LinkedIn">in</a></div>
+<div class="socials"><a class="social" href="{LINKS['linkedin']}" aria-label="LinkedIn">in</a><a class="social" href="{LINKS['behance']}" aria-label="Behance">Bē</a></div>
 <small class="copy">© 2026 Abdallah Abbas</small></div>
 <div><h3>Contact</h3><p class="small"><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 </div></footer>'''
