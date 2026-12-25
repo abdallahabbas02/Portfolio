@@ -132,6 +132,12 @@
     });
   });
 
+  // Logo rock on tap (phones)
+  document.querySelectorAll('.logo').forEach(function (l) {
+    l.addEventListener('touchstart', function () { l.classList.remove('rock'); void l.offsetWidth; l.classList.add('rock'); }, { passive: true });
+    l.addEventListener('animationend', function () { l.classList.remove('rock'); });
+  });
+
   // Contact form (Formspree id set in data-endpoint once connected)
   document.querySelectorAll('form.form').forEach(function (f) {
     f.addEventListener('submit', function (e) {
