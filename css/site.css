@@ -59,6 +59,8 @@ p{margin:0;text-wrap:pretty}
 .abzu .hair{position:absolute;left:18%;right:18%;top:40px;height:70px;z-index:2}
 .bubble{position:absolute;right:62%;top:0;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;font:500 15px/1.3 var(--jost);width:max-content;max-width:240px;box-shadow:3px 3px 0 var(--ink);opacity:0;transform:translateY(6px) rotate(-2deg);transition:opacity .18s,transform .18s;pointer-events:none;z-index:3}
 .bubble.show{opacity:1;transform:translateY(0) rotate(-2deg)}
+.bubble.show.has-link{pointer-events:auto}
+.bubble a{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
 
 /* Section headings */
 .h-section{font-size:44px;line-height:52px;margin-bottom:32px}

@@ -55,11 +55,11 @@
       ['02', 'I’m hungry. Koshary, anyone?'],
       ['04', 'I need my coffee first.'],
       ['04', 'Did you know I have a pet bird?'],
-      ['03', 'Wanna check my case studies?'],
+      ['03', 'Wanna check my case studies?', '/case-studies'],
       ['08f', 'Psst. Never invest more than you can afford to lose.'],
       ['05', 'Reminder: go easy on the planet. We only have one.'],
-      ['07', 'Wanna work on a project together?'],
-      ['04', 'Still here? Say hi.']
+      ['07', 'Wanna work on a project together?', '/contact'],
+      ['04', 'Still here? Say hi.', '/contact']
     ];
     var idx = -1, talking = false, timer = null, look = 'mid';
     ['01','02','03','04','05','06','07','08'].forEach(function (n) { var i = new Image(); i.src = base + 'abzu-' + n + '.webp'; });
@@ -68,8 +68,12 @@
       face.src = base + 'abzu-' + n + '.webp';
       face.classList.toggle('flip', flip);
     }
-    function say(code, text, ms) {
-      talking = true; setFace(code); bubble.textContent = text; bubble.classList.add('show');
+    function say(code, text, ms, href) {
+      talking = true; setFace(code); bubble.classList.add('show');
+      bubble.textContent = '';
+      if (href) { var a = document.createElement('a'); a.href = href; a.textContent = text + ' →'; bubble.appendChild(a); ms = ms || 6500; }
+      else bubble.textContent = text;
+      bubble.classList.toggle('has-link', !!href);
       clearTimeout(timer);
       timer = setTimeout(function () { talking = false; bubble.classList.remove('show'); setLook(look, true); }, ms || 4200);
     }
@@ -86,7 +90,8 @@
     window.addEventListener('touchmove', function (e) { if (e.touches[0]) track(e.touches[0].clientX); }, { passive: true });
     window.addEventListener('touchend', function () { setTimeout(function () { setLook('mid'); }, 600); }, { passive: true });
     hair.addEventListener('click', function (e) { e.stopPropagation(); say('01', 'Hey! I just did my hair.', 2400); });
-    abzu.addEventListener('click', function () { idx = (idx + 1) % lines.length; say(lines[idx][0], lines[idx][1]); });
+    bubble.addEventListener('click', function (e) { e.stopPropagation(); });
+    abzu.addEventListener('click', function () { idx = (idx + 1) % lines.length; say(lines[idx][0], lines[idx][1], 0, lines[idx][2]); });
     abzu.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abzu.click(); } });
   }
 
