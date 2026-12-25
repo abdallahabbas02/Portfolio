@@ -1,0 +1,138 @@
+// Abdallah Abbas portfolio: shared behavior
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Mobile menu
+  var header = document.querySelector('.site-header');
+  var menuBtn = document.querySelector('.menu-btn');
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () {
+      var open = document.body.classList.toggle('menu-open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.querySelectorAll('.nav a').forEach(function (a) {
+      a.addEventListener('click', function () { document.body.classList.remove('menu-open'); });
+    });
+  }
+
+  // Logo intro: once per visit, skipped for reduced motion
+  (function intro() {
+    var slot = document.querySelector('.site-header .logo');
+    if (!slot) return;
+    var seen = false;
+    try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+    if (seen || reduce) return;
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+    var cover = document.createElement('div'); cover.className = 'intro-cover';
+    var logo = document.createElement('div'); logo.className = 'intro-logo';
+    logo.innerHTML = slot.innerHTML;
+    document.body.appendChild(cover); document.body.appendChild(logo);
+    slot.style.visibility = 'hidden';
+    var r = slot.getBoundingClientRect();
+    var sw = r.width / 56;
+    var big = 2.6, cx = innerWidth / 2 - 28 * big, cy = innerHeight / 2 - 27.5 * big;
+    var anim = logo.animate([
+      { transform: 'translate(' + (cx + 28 * big * .7) + 'px,' + (cy + 27.5 * big * .7) + 'px) scale(' + big * .3 + ')', opacity: 0, offset: 0 },
+      { transform: 'translate(' + (cx - 28 * big * .12) + 'px,' + (cy - 27.5 * big * .12) + 'px) scale(' + big * 1.12 + ')', opacity: 1, offset: .22 },
+      { transform: 'translate(' + (cx + 28 * big * .05) + 'px,' + (cy + 27.5 * big * .05) + 'px) scale(' + big * .95 + ')', offset: .36 },
+      { transform: 'translate(' + cx + 'px,' + cy + 'px) scale(' + big + ')', offset: .48 },
+      { transform: 'translate(' + cx + 'px,' + cy + 'px) scale(' + big + ')', offset: .54, easing: 'cubic-bezier(.65,0,.25,1)' },
+      { transform: 'translate(' + r.left + 'px,' + r.top + 'px) scale(' + sw + ')', offset: 1 }
+    ], { duration: 1150, easing: 'ease-out', fill: 'forwards' });
+    setTimeout(function () { document.documentElement.classList.add('intro-done'); }, 620);
+    anim.onfinish = function () { slot.style.visibility = ''; logo.remove(); setTimeout(function () { cover.remove(); }, 500); };
+  })();
+
+  // Abzu
+  var abzu = document.querySelector('.abzu');
+  if (abzu) {
+    var face = abzu.querySelector('.face');
+    var bubble = abzu.querySelector('.bubble');
+    var hair = abzu.querySelector('.hair');
+    var base = abzu.getAttribute('data-src') || '/assets/img/';
+    var lines = [
+      ['03', 'Hi, I’m Abzu. Abdallah drew me.'],
+      ['02', 'I’m hungry. Koshary, anyone?'],
+      ['04', 'I need my coffee first.'],
+      ['04', 'Did you know I have a pet bird?'],
+      ['03', 'Wanna check my case studies?'],
+      ['08f', 'Psst. Never invest more than you can afford to lose.'],
+      ['05', 'Reminder: go easy on the planet. We only have one.'],
+      ['07', 'Wanna work on a project together?'],
+      ['04', 'Still here? Say hi.']
+    ];
+    var idx = -1, talking = false, timer = null, look = 'mid';
+    ['01','02','03','04','05','06','07','08'].forEach(function (n) { var i = new Image(); i.src = base + 'abzu-' + n + '.webp'; });
+    function setFace(code) {
+      var flip = /f$/.test(code), n = code.replace('f', '');
+      face.src = base + 'abzu-' + n + '.webp';
+      face.classList.toggle('flip', flip);
+    }
+    function say(code, text, ms) {
+      talking = true; setFace(code); bubble.textContent = text; bubble.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { talking = false; bubble.classList.remove('show'); setLook(look, true); }, ms || 4200);
+    }
+    function setLook(dir, force) {
+      if (talking || (!force && dir === look)) { look = dir; return; }
+      look = dir;
+      setFace(dir === 'right' ? '06' : dir === 'left' ? '06f' : '05');
+    }
+    function track(x) {
+      var r = abzu.getBoundingClientRect(), c = r.left + r.width / 2;
+      setLook(x > c + 60 ? 'right' : x < c - 60 ? 'left' : 'mid');
+    }
+    window.addEventListener('mousemove', function (e) { track(e.clientX); }, { passive: true });
+    window.addEventListener('touchmove', function (e) { if (e.touches[0]) track(e.touches[0].clientX); }, { passive: true });
+    window.addEventListener('touchend', function () { setTimeout(function () { setLook('mid'); }, 600); }, { passive: true });
+    hair.addEventListener('click', function (e) { e.stopPropagation(); say('01', 'Hey! I just did my hair.', 2400); });
+    abzu.addEventListener('click', function () { idx = (idx + 1) % lines.length; say(lines[idx][0], lines[idx][1]); });
+    abzu.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abzu.click(); } });
+  }
+
+  // Project list: only one open at a time
+  var projects = document.querySelectorAll('.project');
+  projects.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) projects.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+
+  // Demos
+  document.querySelectorAll('.demo').forEach(function (d) {
+    var states = JSON.parse(d.getAttribute('data-demo'));
+    var tabs = d.querySelectorAll('[role=tab]'), sw = d.querySelector('.switch');
+    var img = d.querySelector('.demo-img'), exp = d.querySelector('.explain'), flow = d.querySelector('.flow'), count = d.querySelector('.demo-count');
+    var tab = 0, on = 0;
+    Object.keys(states).forEach(function (k) { var i = new Image(); i.src = '/assets/img/demo/' + states[k].img; });
+    function render() {
+      var s = states[sw ? tab + '|' + on : String(tab)];
+      img.src = '/assets/img/demo/' + s.img; exp.textContent = s.explain;
+      count.textContent = s.count || ''; count.hidden = !s.count;
+      flow.innerHTML = '';
+      (s.chips || []).forEach(function (c, i) {
+        if (i) { var a = document.createElement('span'); a.className = 'arr'; a.textContent = '→'; flow.appendChild(a); }
+        var e = document.createElement('span'); e.className = 'chip' + (c[0] === '*' ? ' added' : ''); e.textContent = c.replace('*', ''); flow.appendChild(e);
+      });
+      tabs.forEach(function (t, i) { t.setAttribute('aria-selected', i === tab ? 'true' : 'false'); });
+      if (sw) sw.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    tabs.forEach(function (t, i) { t.addEventListener('click', function () { tab = i; render(); }); });
+    if (sw) sw.addEventListener('click', function () { on = on ? 0 : 1; render(); });
+    render();
+  });
+
+  // Contact form (Formspree id set in data-endpoint once connected)
+  document.querySelectorAll('form.form').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var status = f.querySelector('.form-status');
+      var url = f.getAttribute('data-endpoint');
+      if (!url) { status.textContent = 'The form is not connected yet. Please email abdallahabbas02@gmail.com for now.'; return; }
+      status.textContent = 'Sending…';
+      fetch(url, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw 0; f.reset(); status.textContent = 'Thanks, your message was sent. I’ll reply within 2 working days.'; })
+        .catch(function () { status.textContent = 'Something went wrong. Please email abdallahabbas02@gmail.com instead.'; });
+    });
+  });
+})();
