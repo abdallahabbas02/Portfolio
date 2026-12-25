@@ -82,13 +82,15 @@
       look = dir;
       setFace(dir === 'right' ? '06' : dir === 'left' ? '06f' : '05');
     }
+    // Only reacts while the pointer (or finger) is on Abzu himself
     function track(x) {
-      var r = abzu.getBoundingClientRect(), c = r.left + r.width / 2;
-      setLook(x > c + 60 ? 'right' : x < c - 60 ? 'left' : 'mid');
+      var r = abzu.getBoundingClientRect(), c = r.left + r.width / 2, zone = r.width * 0.15;
+      setLook(x > c + zone ? 'right' : x < c - zone ? 'left' : 'mid');
     }
-    window.addEventListener('mousemove', function (e) { track(e.clientX); }, { passive: true });
-    window.addEventListener('touchmove', function (e) { if (e.touches[0]) track(e.touches[0].clientX); }, { passive: true });
-    window.addEventListener('touchend', function () { setTimeout(function () { setLook('mid'); }, 600); }, { passive: true });
+    abzu.addEventListener('mousemove', function (e) { track(e.clientX); }, { passive: true });
+    abzu.addEventListener('mouseleave', function () { setLook('mid'); });
+    abzu.addEventListener('touchmove', function (e) { if (e.touches[0]) track(e.touches[0].clientX); }, { passive: true });
+    abzu.addEventListener('touchend', function () { setTimeout(function () { setLook('mid'); }, 600); }, { passive: true });
     hair.addEventListener('click', function (e) { e.stopPropagation(); say('01', 'Hey! I just did my hair.', 2400); });
     bubble.addEventListener('click', function (e) { e.stopPropagation(); });
     abzu.addEventListener('click', function () { idx = (idx + 1) % lines.length; say(lines[idx][0], lines[idx][1], 0, lines[idx][2]); });
