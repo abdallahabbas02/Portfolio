@@ -66,6 +66,8 @@ def two_col(pairs, bg=''):
 def started(title, text, img, caption, alt, size, bg='', text_w=608):
     w, h = size
     first, _, rest = text.partition('\n\n')
+    if len(rest) < 200:  # short text: show it all, no "Read more"
+        first, rest = text, ''
     more = f'<div class="more-body">{P(rest)}</div><button class="more-btn" type="button" aria-expanded="false">Read more<i aria-hidden="true"></i></button>' if rest else ''
     return sec(f'''<div class="started" style="--text-w:{text_w}fr;--img-w:{w}fr">
 <div class="txt"><h2>{title}</h2><div class="body collapsible">{P(first)}{more}</div></div>

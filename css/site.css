@@ -312,6 +312,7 @@ figcaption{font-size:14px;line-height:22px;color:var(--grey);margin-top:10px}
   .proof{padding:40px 0}
   .proof .wrap{flex-direction:column;align-items:stretch;gap:28px}
   .proof .quote{order:0;font:500 22px/1.25 var(--jost)}
+  .proof .quote br{display:none}
   .proof-stats .stats,.proof-stats:not(.has-quote) .stats{flex-direction:column;gap:0}
   .proof-stats .stat{width:auto;flex-direction:row;align-items:center;gap:20px;padding:14px 0;border-top:1px solid rgba(255,255,255,.2)}
   .proof-stats .stat:first-child{border-top:0}
@@ -361,7 +362,6 @@ figcaption{font-size:14px;line-height:22px;color:var(--grey);margin-top:10px}
   .chip{padding:7px 10px;font-size:12px;line-height:16px}
   .chips .arr{font-size:14px}
   .decisions{grid-template-columns:1fr;gap:16px;margin-top:20px}
-  .decision img{aspect-ratio:313/250;object-position:top}
   .decision .txt{padding:16px 16px 20px}
   .decision h3{font-size:17px;line-height:24px}
   .decision .tag{font-size:14px;line-height:20px}
@@ -464,6 +464,9 @@ figcaption{font-size:14px;line-height:22px;color:var(--grey);margin-top:10px}
   .about-grid img{aspect-ratio:1;max-width:315px}
   .contact{padding:64px 0}
   .contact-grid{grid-template-columns:1fr;gap:40px}
+  .contact-intro{display:contents}
+  .contact-intro>div:last-child{order:2}
+  .contact .form{order:1}
   .contact h2{font-size:36px}
   .contact .intro-text{margin-top:16px;font-size:16px}
   .form .row{grid-template-columns:1fr}
