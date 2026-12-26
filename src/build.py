@@ -47,7 +47,7 @@ def page(title, desc, active, body, path, extra_head=''):
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(full_title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="https://www.abdallahabbas.work/assets/og.jpg">
+<meta property="og:image" content="https://www.abdallahabbas.work/assets/og-logo.jpg">
 <meta property="og:url" content="https://www.abdallahabbas.work/{url_path}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
